@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/karsh-portfolio/static/css/main.aa09bf9f.css",
-    "main.js": "/karsh-portfolio/static/js/main.03a3749a.js",
+    "main.css": "/karsh-portfolio/static/css/main.39a83e5e.css",
+    "main.js": "/karsh-portfolio/static/js/main.d14d6be2.js",
     "static/js/453.5c6ddc6a.chunk.js": "/karsh-portfolio/static/js/453.5c6ddc6a.chunk.js",
     "static/media/spider-emblem.png": "/karsh-portfolio/static/media/spider-emblem.b23fb48211a812fdd860.png",
     "index.html": "/karsh-portfolio/index.html",
-    "main.aa09bf9f.css.map": "/karsh-portfolio/static/css/main.aa09bf9f.css.map",
-    "main.03a3749a.js.map": "/karsh-portfolio/static/js/main.03a3749a.js.map",
+    "main.39a83e5e.css.map": "/karsh-portfolio/static/css/main.39a83e5e.css.map",
+    "main.d14d6be2.js.map": "/karsh-portfolio/static/js/main.d14d6be2.js.map",
     "453.5c6ddc6a.chunk.js.map": "/karsh-portfolio/static/js/453.5c6ddc6a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.aa09bf9f.css",
-    "static/js/main.03a3749a.js"
+    "static/css/main.39a83e5e.css",
+    "static/js/main.d14d6be2.js"
   ]
 }
