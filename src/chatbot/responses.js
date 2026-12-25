@@ -18,6 +18,7 @@ import {
   EDUCATION,
   ACHIEVEMENTS,
   ASSET_STORE,
+  HINT_PRODUCT,
   projects,
 } from "./portfolioData";
 const BOT_ALONE_LINES = [
@@ -425,6 +426,13 @@ case "funnyMeet":
       return {
         type: "text",
         text: "Right now: building UI systems in Unity for client work, and iterating on a Python-based NSE trading bot on the side.",
+      };
+
+    case "hint":
+      return {
+        type: "buttons",
+        text: `${HINT_PRODUCT.tagline} ${HINT_PRODUCT.price} — a separate shipped product, not one of the games above.`,
+        data: [{ label: "Visit hintly.in", url: HINT_PRODUCT.url }],
       };
 
     default:

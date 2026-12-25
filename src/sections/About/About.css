@@ -1,0 +1,694 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
+
+/* ==========================================================================
+   01 — ABOUT REDESIGN (Poppins + Full-Bleed Grid + Deep Top Haze + Deck)
+   Strictly isolated under .about-redesign / .about-card / .about-iso-bg
+   ========================================================================== */
+
+.about-redesign {
+  --ab-font: "Poppins", var(--pm-sans);
+  --ab-surface: #0f131f;
+  --ab-ink: #0b0d12;
+  --ab-paper: #f6f7fb;
+  --ab-blue: #1a8cff;
+  --ab-pink: #ff54a4;
+  --ab-green: #7ce835;
+  --ab-orange: #ff8a1f;
+  --ab-border: 3px solid var(--ab-ink);
+  --ab-shadow: 6px 6px 0 var(--ab-ink);
+  --ab-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  width: 100%;
+  min-height: min(98vh, 920px);
+  display: flex;
+  align-items: center;
+  padding: clamp(9.5rem, 15vw, 13.5rem) clamp(1.25rem, 5vw, 3.5rem) clamp(6rem, 9vw, 8rem);
+  overflow: hidden;
+  isolation: isolate;
+  font-family: var(--ab-font);
+
+  /* Full-bleed background grid */
+  background-color: var(--ab-surface);
+  background-image:
+    linear-gradient(rgba(160, 190, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 190, 255, 0.055) 1px, transparent 1px);
+  background-size: 68px 68px;
+  transition: background-color 0.5s ease;
+}
+
+.portfolio.light .about-redesign {
+  --ab-surface: #eef4fc;
+  background-color: var(--ab-surface);
+  background-image:
+    linear-gradient(rgba(13, 43, 74, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 43, 74, 0.06) 1px, transparent 1px);
+}
+
+/* Deep top haze: Earth melts smoothly into About & top coloured tiles rise from haze */
+.about-redesign::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(240px, 34vh, 360px);
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    var(--pm-bg, #0a1224) 0%,
+    rgba(10, 18, 36, 0.94) 24%,
+    rgba(10, 18, 36, 0.68) 54%,
+    rgba(10, 18, 36, 0.28) 78%,
+    rgba(10, 18, 36, 0) 100%
+  );
+}
+
+.portfolio.light .about-redesign::before {
+  background: linear-gradient(
+    180deg,
+    var(--pm-bg, #f1f7ff) 0%,
+    rgba(241, 247, 255, 0.95) 24%,
+    rgba(241, 247, 255, 0.7) 54%,
+    rgba(241, 247, 255, 0.3) 78%,
+    rgba(241, 247, 255, 0) 100%
+  );
+}
+
+/* Subtle bottom haze into Skills */
+.about-redesign::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    0deg,
+    var(--pm-bg, #0a1224) 0%,
+    rgba(10, 18, 36, 0.45) 45%,
+    rgba(10, 18, 36, 0) 100%
+  );
+}
+
+.portfolio.light .about-redesign::after {
+  background: linear-gradient(
+    0deg,
+    var(--pm-bg, #f1f7ff) 0%,
+    rgba(241, 247, 255, 0.45) 45%,
+    rgba(241, 247, 255, 0) 100%
+  );
+}
+
+/* ---------- Full-Bleed Isometric Coloured Tiles Layer ---------- */
+
+.about-iso-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-iso-outlines polygon {
+  fill: none;
+  stroke: rgba(165, 195, 255, 0.08);
+  stroke-width: 1.1;
+}
+
+.portfolio.light .about-iso-outlines polygon {
+  stroke: rgba(13, 43, 74, 0.1);
+}
+
+/* ---------- Inner Grid Layout ---------- */
+
+.about-redesign__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.about-redesign__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+}
+
+/* ---------- Left Column: Pure Flat Blank Surface (No Grid, No Fade) ---------- */
+
+.about-redesign__copy {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin-left: clamp(0px, 5vw, 76px);
+  padding: clamp(2rem, 3.2vw, 2.75rem) clamp(1.75rem, 3vw, 2.5rem);
+  background: var(--ab-surface);
+}
+
+.about-redesign__badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.about-redesign__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 1.15rem;
+  border-radius: 999px;
+  background: var(--ab-pink);
+  color: var(--ab-ink);
+  border: 2.5px solid var(--ab-ink);
+  box-shadow: 3px 3px 0 var(--ab-ink);
+  font-family: var(--ab-font);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.about-mascot {
+  width: 52px;
+  height: 52px;
+  color: var(--ab-paper);
+  margin-top: -10px;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ab-ease-spring);
+}
+
+.portfolio.light .about-mascot {
+  color: var(--ab-ink);
+}
+
+.about-redesign__badge-row:hover .about-mascot {
+  transform: translateY(-4px) rotate(4deg);
+}
+
+.about-redesign__title {
+  margin: 0 0 1.4rem;
+  color: var(--ab-paper);
+  font-family: var(--ab-font);
+  font-size: clamp(2.55rem, 4.5vw, 3.95rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+}
+
+.portfolio.light .about-redesign__title {
+  color: var(--pm-text);
+}
+
+.about-redesign__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  margin-bottom: 1.85rem;
+}
+
+.about-redesign__bio p {
+  margin: 0;
+  color: rgba(235, 240, 250, 0.84);
+  font-family: var(--ab-font);
+  font-size: clamp(1.02rem, 1.16vw, 1.1rem);
+  line-height: 1.68;
+  font-weight: 400;
+}
+
+.about-redesign__bio strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.portfolio.light .about-redesign__bio p {
+  color: var(--pm-text-2);
+}
+
+.portfolio.light .about-redesign__bio strong {
+  color: var(--pm-text);
+}
+
+.about-redesign__footer-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.about-redesign__play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 1.1rem;
+  border-radius: 999px;
+  background: var(--ab-paper);
+  color: var(--ab-ink);
+  border: 2.5px solid var(--ab-ink);
+  box-shadow: 4px 4px 0 var(--ab-ink);
+  font-family: var(--ab-font);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.about-redesign__joystick {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.about-play-cube {
+  width: 34px;
+  height: 34px;
+  margin-left: -6px;
+  flex-shrink: 0;
+  filter: drop-shadow(2px 2px 0 var(--ab-ink));
+}
+
+/* ---------- Right Column: Interactive Card Deck ---------- */
+
+.about-redesign__stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.75rem 5.5rem 1rem 1.25rem;
+}
+
+.about-redesign__deck {
+  position: relative;
+  width: 312px;
+  height: 432px;
+  outline: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.about-redesign__deck:focus-visible {
+  outline: 2px dashed var(--ab-pink);
+  outline-offset: 18px;
+  border-radius: 26px;
+}
+
+/* ---------- Card Base (never transition z-index!) ---------- */
+
+.about-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  border: var(--ab-border);
+  box-shadow: var(--ab-shadow);
+  color: var(--ab-ink);
+  cursor: pointer;
+  transform-origin: 50% 85%;
+  will-change: transform, opacity;
+  transition:
+    transform 460ms var(--ab-ease-spring),
+    opacity 320ms ease,
+    box-shadow 260ms ease;
+}
+
+.about-card--blue {
+  background: var(--ab-blue);
+}
+.about-card--pink {
+  background: var(--ab-pink);
+}
+.about-card--green {
+  background: var(--ab-green);
+}
+.about-card--orange {
+  background: var(--ab-orange);
+}
+
+/* ---------- State 1: Initial Compact Stacked State (Reference Image 1) ---------- */
+
+.about-redesign__deck.is-stacked .about-card--pos-0 {
+  z-index: 40;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+.about-redesign__deck.is-stacked .about-card--pos-1 {
+  z-index: 30;
+  transform: translate3d(4px, 5px, 0) rotate(0deg) scale(0.985);
+}
+.about-redesign__deck.is-stacked .about-card--pos-2 {
+  z-index: 20;
+  transform: translate3d(8px, 10px, 0) rotate(0deg) scale(0.97);
+}
+.about-redesign__deck.is-stacked .about-card--pos-3 {
+  z-index: 10;
+  transform: translate3d(12px, 15px, 0) rotate(0deg) scale(0.955);
+}
+
+.about-redesign__deck.is-stacked .about-card__tab {
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0);
+  pointer-events: none;
+}
+
+/* ---------- State 2: Unfolded Fanned Stack (Reference Image 2) ---------- */
+
+.about-redesign__deck.is-unfolded .about-card--pos-0 {
+  z-index: 40;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+.about-redesign__deck.is-unfolded .about-card--pos-1 {
+  z-index: 30;
+  transform: translate3d(26px, -12px, 0) rotate(3.4deg) scale(0.985);
+}
+.about-redesign__deck.is-unfolded .about-card--pos-2 {
+  z-index: 20;
+  transform: translate3d(50px, -23px, 0) rotate(6.8deg) scale(0.97);
+}
+.about-redesign__deck.is-unfolded .about-card--pos-3 {
+  z-index: 10;
+  transform: translate3d(74px, -33px, 0) rotate(10.2deg) scale(0.955);
+}
+
+.about-redesign__deck.is-unfolded .about-card--pos-0:hover {
+  transform: translate3d(0, -4px, 0) rotate(-0.6deg) scale(1.008);
+  box-shadow: 8px 10px 0 var(--ab-ink);
+}
+
+/* ---------- Phase 1 Peel-Out State ---------- */
+
+.about-redesign__deck.is-unfolded .about-card.is-peeling {
+  z-index: 50;
+  pointer-events: none;
+  transform: translate3d(-115px, 14px, 0) rotate(-8deg) scale(0.95);
+  transition: transform 230ms cubic-bezier(0.32, 0, 0.25, 1);
+}
+
+/* ---------- Right-Side Folder Tabs ---------- */
+
+.about-card__tab {
+  position: absolute;
+  left: calc(100% - 3px);
+  width: 36px;
+  min-height: 106px;
+  padding: 0.75rem 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: inherit;
+  color: var(--ab-ink);
+  border: var(--ab-border);
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+  box-shadow: 4px 4px 0 var(--ab-ink);
+  cursor: pointer;
+  font-family: var(--ab-font);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  transition:
+    opacity 300ms ease,
+    transform 380ms var(--ab-ease-spring),
+    top 380ms var(--ab-ease-spring);
+}
+
+.about-card__tab span {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+}
+
+.about-card__tab--slot-0 {
+  top: 12%;
+  opacity: 0;
+  pointer-events: none;
+}
+.about-card__tab--slot-1 {
+  top: 10%;
+}
+.about-card__tab--slot-2 {
+  top: 37%;
+}
+.about-card__tab--slot-3 {
+  top: 64%;
+}
+
+.about-card__tab:hover {
+  transform: translate3d(4px, 0, 0);
+}
+
+/* ---------- Card Interior Layout ---------- */
+
+.about-card__body {
+  height: 100%;
+  padding: 1.65rem 1.55rem 1.45rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-card__icon {
+  width: 52px;
+  height: 52px;
+  color: var(--ab-ink);
+  flex-shrink: 0;
+}
+
+.about-card__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.about-card__content {
+  margin-top: 0.45rem;
+}
+
+.about-card__heading {
+  margin: 0 0 0.5rem;
+  font-family: var(--ab-font);
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--ab-ink);
+}
+
+.about-card__subtitle {
+  margin: 0 0 0.65rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ab-ink);
+}
+
+.about-card__detail {
+  margin: 0 0 0.95rem;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: rgba(11, 13, 18, 0.84);
+}
+
+.about-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-card__tag {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1.8px solid var(--ab-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ab-ink);
+}
+
+.about-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+}
+
+.about-card__counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ab-paper);
+  border: 2.2px solid var(--ab-ink);
+  font-family: var(--pm-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ab-ink);
+}
+
+.about-card__next-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ab-paper);
+  color: var(--ab-ink);
+  border: 2.2px solid var(--ab-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 200ms var(--ab-ease-spring);
+}
+
+.about-card__next-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.about-card__next-btn:hover {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .about-redesign {
+    min-height: auto;
+    padding: 8rem 1.25rem 5rem;
+  }
+
+  .about-redesign__grid {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+
+  .about-redesign__copy {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .about-redesign__stage-wrap {
+    padding: 2.25rem 4.75rem 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-redesign__copy {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .about-redesign__stage-wrap {
+    padding: 1.75rem 3.6rem 0.5rem 0.4rem;
+  }
+
+  .about-redesign__deck {
+    width: 244px;
+    height: 376px;
+  }
+
+  .about-redesign__deck.is-unfolded .about-card--pos-1 {
+    transform: translate3d(18px, -9px, 0) rotate(2.8deg) scale(0.985);
+  }
+  .about-redesign__deck.is-unfolded .about-card--pos-2 {
+    transform: translate3d(35px, -17px, 0) rotate(5.6deg) scale(0.97);
+  }
+  .about-redesign__deck.is-unfolded .about-card--pos-3 {
+    transform: translate3d(52px, -24px, 0) rotate(8.4deg) scale(0.955);
+  }
+
+  .about-redesign__deck.is-unfolded .about-card.is-peeling {
+    transform: translate3d(-72px, 12px, 0) rotate(-6deg) scale(0.95);
+  }
+
+  .about-card__body {
+    padding: 1.25rem 1.15rem 1.1rem;
+  }
+
+  .about-card__icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .about-card__heading {
+    font-size: 1.62rem;
+  }
+
+  .about-card__subtitle {
+    font-size: 0.88rem;
+  }
+
+  .about-card__detail {
+    font-size: 0.78rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .about-card__tag {
+    font-size: 0.66rem;
+    padding: 0.18rem 0.5rem;
+  }
+
+  .about-card__tab {
+    width: 30px;
+    min-height: 86px;
+    font-size: 0.7rem;
+  }
+}
+
+/* ---------- Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-card,
+  .about-card__tab,
+  .about-card__next-btn,
+  .about-mascot {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Typing Animation ---------- */
+
+.about-redesign__bio-slot {
+  position: relative;
+}
+
+.about-redesign__bio-ghost {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-redesign__bio-typed {
+  position: absolute;
+  inset: 0;
+}
+
+.about-typing-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.14em;
+  border-radius: 1px;
+  background: var(--ab-pink);
+  animation: aboutCursorBlink 0.78s steps(2, start) infinite;
+}
+
+.portfolio.light .about-typing-cursor {
+  background: var(--ab-blue);
+}
+
+@keyframes aboutCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-typing-cursor {
+    display: none;
+  }
+}

@@ -1,0 +1,95 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
+
+/* Replaces the old .sky block. Tall track -> sticky stage; scroll progress drives the animation. */
+.ej{
+  --ej-ink:#04152e; --ej-text:#f2f9ff; --ej-muted:#b9dcf5; --ej-gold:#ffd66b;
+  position:relative; width:100%; height:580vh; background:#031a44;
+  font-family:"Outfit",-apple-system,"Segoe UI",Inter,sans-serif; color:var(--ej-text);
+  border-radius:60px 60px 0 0; margin-top:-85px; z-index:2;
+  box-shadow:0 -30px 80px rgba(0,0,0,.35);
+  overflow:clip;                         /* rounded corners without breaking position:sticky */
+}
+.portfolio.light .ej{ box-shadow:0 -20px 60px rgba(120,140,175,.18); }
+.ej *{ box-sizing:border-box; }
+
+.ej-stage{
+  position:sticky; top:0; height:100vh; height:100svh; overflow:hidden;
+  background:
+    radial-gradient(900px 700px at 70% 38%,rgba(70,200,255,.55),rgba(70,200,255,0) 62%),
+    radial-gradient(1500px 1000px at 68% 42%,#1393e6 0%,#0b5fb8 34%,#06306f 62%,#031640 100%);
+}
+.ej-stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(1,10,34,.55) 100%)}
+.ej-canvas{position:absolute;inset:0}
+.ej-canvas canvas{position:absolute;inset:0;display:block}
+.ej-ring{position:absolute;border-radius:50%;border:1px solid rgba(190,235,255,.30);transform:translate(-50%,-50%);pointer-events:none;
+  box-shadow:0 0 40px rgba(110,210,255,.18),inset 0 0 40px rgba(110,210,255,.10)}
+.ej-ring.ej-r2{border-color:rgba(190,235,255,.14);box-shadow:none}
+
+/* pins (created by script) */
+.ej-pins{position:absolute;inset:0;pointer-events:none;z-index:3}
+.ej-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(3,20,56,.62) 0%,rgba(3,20,56,.38) 30%,rgba(3,20,56,0) 52%)}
+.ej .pin{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}
+.ej .pin .dot{position:absolute;left:calc(-6px*var(--ps,1));top:calc(-6px*var(--ps,1));width:calc(12px*var(--ps,1));height:calc(12px*var(--ps,1));border-radius:50%;background:var(--ej-gold);
+  box-shadow:0 0 0 calc(3px*var(--ps,1)) rgba(255,214,107,.28),0 0 calc(18px*var(--ps,1)) calc(6px*var(--ps,1)) rgba(255,214,107,.7);animation:ej-pulse 2.2s ease-in-out infinite}
+.ej .pin.you .dot{background:#fff;box-shadow:0 0 0 calc(3px*var(--ps,1)) rgba(255,255,255,.35),0 0 calc(20px*var(--ps,1)) calc(8px*var(--ps,1)) rgba(190,240,255,.9)}
+.ej .pin .label{position:absolute;white-space:nowrap;font-size:13px;font-weight:500;color:var(--ej-text);
+  background:rgba(3,22,60,.55);border:1px solid rgba(255,255,255,.22);padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ej .pin.me .label{left:16px;top:-40px}
+.ej .pin.you .label{right:16px;top:12px}
+.ej .pin.merged .label{display:none}
+.ej .pin.limb .dot{animation:none;background:rgba(255,214,107,.15);border:2px solid var(--ej-gold);box-shadow:0 0 14px rgba(255,214,107,.7)}
+.ej .pin.flipL .label{left:auto;right:16px}
+@keyframes ej-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.ej-chip{position:absolute;left:0;top:0;transform:translate(-50%,-150%);z-index:3;pointer-events:none;
+  font-size:14px;font-weight:600;color:var(--ej-ink);background:#fff;padding:6px 13px;border-radius:999px;
+  box-shadow:0 6px 24px rgba(0,30,80,.35);white-space:nowrap}
+
+/* copy */
+.ej-copy{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(520px,44vw);z-index:4;height:1px}
+.ej-layer{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);opacity:0;pointer-events:none}
+.ej h1,.ej h2{margin:0;font-family:inherit;font-weight:700;letter-spacing:-.015em;line-height:1.04;text-wrap:balance;color:var(--ej-text)}
+.ej h1{font-size:clamp(34px,4.6vw,66px)}
+.ej h2{font-size:clamp(34px,4.4vw,64px)}
+.ej-lede{margin:18px 0 0;color:var(--ej-muted);font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:44ch;font-weight:300}
+.ej-hint{margin-top:34px;display:flex;align-items:center;gap:14px;color:var(--ej-muted);font-size:14px}
+.ej-hint i{display:block;width:1px;height:46px;background:linear-gradient(#fff,rgba(255,255,255,0));animation:ej-drip 1.8s ease-in infinite}
+@keyframes ej-drip{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}61%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ej-route{font-size:15px;color:var(--ej-muted);font-weight:400}
+.ej-count{font-size:clamp(54px,7vw,104px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.ej-count small{font-size:.32em;font-weight:500;margin-left:8px;letter-spacing:0;color:var(--ej-muted)}
+.ej-cta{display:inline-flex;align-items:center;gap:12px;margin-top:30px;background:#fff;color:var(--ej-ink);text-decoration:none;font-weight:600;font-size:16px;
+  padding:14px 14px 14px 26px;border-radius:999px;box-shadow:0 10px 34px rgba(0,30,90,.38);transition:transform .25s ease,box-shadow .25s ease}
+.ej-arr{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0b5fb8;color:#fff;transition:transform .25s ease}
+.ej-cta:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,30,90,.5)}
+.ej-cta:hover .ej-arr{transform:translateX(3px)}
+.ej-fine{margin-top:22px;font-size:12.5px;color:rgba(185,220,245,.8);line-height:1.6;max-width:42ch}
+
+.ej-rail{position:absolute;right:22px;top:22%;bottom:22%;width:2px;background:rgba(255,255,255,.18);z-index:5;border-radius:2px}
+.ej-rail b{display:block;width:100%;height:0;background:#fff;border-radius:2px}
+
+@media (max-width:860px){
+  .ej{border-radius:40px 40px 0 0}
+  .ej-scrim{background:linear-gradient(0deg,rgba(3,20,56,.7) 0%,rgba(3,20,56,.4) 38%,rgba(3,20,56,0) 62%)}
+  .ej-copy{left:6vw;right:6vw;width:auto;top:auto;bottom:9vh;transform:none}
+  .ej-layer{top:auto;bottom:0;transform:none}
+  .ej h1,.ej h2{font-size:clamp(28px,8vw,40px)}
+  .ej-count{font-size:clamp(44px,13vw,64px)}
+  .ej-lede{font-size:15px}
+  .ej-hint{margin-top:18px}.ej-hint i{height:30px}
+  .ej-cta{margin-top:20px}
+  .ej-rail{right:10px}
+}
+@media (prefers-reduced-motion:reduce){.ej-hint i,.ej .pin .dot{animation:none}}
+
+/* bottom of the Earth melts into the page (colour = the page background in either theme) */
+.ej{background:var(--pm-bg,#0a1224)}
+.ej-fade{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,
+    rgba(10,18,36,0) 0%, rgba(10,18,36,.35) 35%, rgba(10,18,36,.78) 70%, #0a1224 100%)}
+.portfolio.light .ej-fade{
+  background:linear-gradient(180deg,
+    rgba(241,247,255,0) 0%, rgba(120,175,235,.30) 30%, rgba(214,232,252,.80) 68%, #f1f7ff 100%)}
+/* the old pale-sky fade strip is no longer needed */
+.ej ~ .content .content-fade{display:none}
+.ej ~ .content{margin-top:-1px}

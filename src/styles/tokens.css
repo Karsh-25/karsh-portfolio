@@ -1,0 +1,96 @@
+/* =====================================================================
+   ROOT VARIABLES
+   (kept — the hero, sky and chatbot still use these)
+   ===================================================================== */
+:root {
+  /* Light (sky / paper) palette */
+  --ink: #0b0f14;
+  --ink-soft: #1a2130;
+  --paper: #e6eff1;
+  --paper-soft: #b9e1ff;
+  --accent: #ff5b2e;
+  --sky-top: #7cc6ff;
+  --sky-mid: #b9e1ff;
+  --sky-bottom: #e9f5ff;
+  --cloud: #ffffff;
+
+  /* Dark Spider-Verse palette */
+  --void: #05070f;
+  --void-soft: #0a0e1a;
+  --spider-red: #ef233c;
+  --spider-blue: #1f7ae0;
+  --spider-white: #f5f7ff;
+  --muted-sv: #8892b0;
+}
+
+/* =====================================================================
+   THEME TOKENS — one set per theme; everything below reads from these
+   ===================================================================== */
+.portfolio {
+  --pm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pm-serif: Fraunces, Georgia, serif;
+  --pm-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --pm-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pm-gold: #e8b44c;
+}
+
+.portfolio.dark {
+  --pm-bg: #0a1224;
+  --pm-card: #101a31;
+  --pm-card-2: #15223e;
+  --pm-border: rgba(150, 184, 255, 0.13);
+  --pm-border-2: rgba(150, 184, 255, 0.26);
+  --pm-text: #f2f6ff;
+  --pm-text-2: #b5c1db;
+  --pm-text-3: #8191b1;
+  --pm-accent: #ff5d73;
+  --pm-accent-strong: #ef233c;
+  --pm-accent-soft: rgba(255, 93, 115, 0.15);
+  --pm-blue: #5aa7ff;
+  --pm-pill: rgba(255, 255, 255, 0.10);
+  --pm-grid: rgba(150, 190, 255, 0.09);
+  --pm-orb-a: rgba(255, 93, 115, 0.22);
+  --pm-orb-b: rgba(90, 167, 255, 0.28);
+  --pm-orb-c: rgba(45, 212, 191, 0.18);
+  --pm-band: rgba(90, 167, 255, 0.055);
+  --pm-shadow: 0 34px 60px -34px rgba(2, 6, 18, 0.8);
+  --pm-nav-bg: rgba(10, 18, 36, 0.74);
+  --pm-fade: linear-gradient(
+    180deg,
+    #e9f5ff 0%,
+    #a9cdee 20%,
+    #6592c6 42%,
+    #2c4a78 66%,
+    #132444 86%,
+    #0a1224 100%
+  );
+  --pm-fade-h: 240px;
+  background: var(--pm-bg);
+}
+
+.portfolio.light {
+  --pm-bg: #f1f7ff;
+  --pm-card: #ffffff;
+  --pm-card-2: #f7fafd;
+  --pm-border: rgba(13, 43, 74, 0.1);
+  --pm-border-2: rgba(13, 43, 74, 0.2);
+  --pm-text: #0d2b4a;
+  --pm-text-2: #3f5671;
+  --pm-text-3: #7289a1;
+  --pm-accent: #e11d35;
+  --pm-accent-strong: #e11d35;
+  --pm-accent-soft: rgba(225, 29, 53, 0.09);
+  --pm-blue: #1f6fd1;
+  --pm-pill: rgba(13, 43, 74, 0.07);
+  --pm-grid: rgba(13, 43, 74, 0.08);
+  --pm-orb-a: rgba(225, 29, 53, 0.11);
+  --pm-band: rgba(31, 111, 209, 0.05);
+  --pm-orb-b: rgba(31, 111, 209, 0.17);
+  --pm-orb-c: rgba(20, 184, 166, 0.13);
+  --pm-shadow: 0 30px 56px -34px rgba(13, 43, 74, 0.28);
+  --pm-nav-bg: rgba(255, 255, 255, 0.78);
+  --pm-fade: linear-gradient(180deg, #e9f5ff 0%, #f1f7ff 100%);
+  --pm-fade-h: 90px;
+  background: var(--pm-bg);
+}
+

@@ -87,3 +87,15 @@ export const ASSET_STORE = {
   url: null,
   items: ["Glass UI Pack — Unity UI elements for the Built-in pipeline"],
 };
+
+export const HINT_PRODUCT = {
+  name: "HINT",
+  tagline: "An AI overlay for Windows — ask ChatGPT without leaving your screen.",
+  url: "https://hintly.in",
+  price: "₹49, one-time",
+  features: [
+    "No API key, no monthly bill — works with your own ChatGPT account",
+    "One hotkey to ask, one hotkey to hide",
+    "Screenshots and hotkeys stay on your PC",
+  ],
+};

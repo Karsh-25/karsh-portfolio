@@ -415,6 +415,23 @@ export const INTENTS = [
     words: ["currently", "now", "working"],
     phrases: ["working on right now", "current work", "what are you building", "what's next"],
   },
+  {
+    id: "hint",
+    words: ["hint", "hintly"],
+    phrases: [
+      "what is hint",
+      "tell me about hint",
+      "hint app",
+      "windows app",
+      "windows overlay",
+      "ai overlay",
+      "chatgpt overlay",
+      "another product",
+      "other product",
+      "shipped product",
+    ],
+    action: { scrollTo: "#hint" },
+  },
 ];
 
 // Generic small-talk / navigation words that should never be sent to GPT
